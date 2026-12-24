@@ -580,7 +580,14 @@ window.SITE_DATA = [{"key":"brake","title":"Electro-Pneumatic Brake Control Syst
 
 
   /* ---------- subject ---------- */
+
+  /* ---------- analytics (GoatCounter) ---------- */
+  function track(path){
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, event: true }); } catch (e) {}
+  }
+
   function renderSubject(key) {
+    track('subject/' + key);
     var s = byKey[key];
     if (!s) { location.hash = '#/'; return; }
     var types = [];
@@ -634,6 +641,7 @@ window.SITE_DATA = [{"key":"brake","title":"Electro-Pneumatic Brake Control Syst
   function startQuiz(id) {
     var P = byPart[id];
     if (!P) return;
+    track('quiz/' + id);
     var qs = P.p.qs;
     quiz = { key: id, i: 0, ans: new Array(qs.length).fill(null), locked: new Array(qs.length).fill(false) };
     reviewOpen = false;
@@ -915,5 +923,6 @@ window.SITE_DATA = [{"key":"brake","title":"Electro-Pneumatic Brake Control Syst
 })();
 
 </script>
+<script data-goatcounter="https://mohamedgamal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
